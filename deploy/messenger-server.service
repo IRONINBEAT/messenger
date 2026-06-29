@@ -1,0 +1,17 @@
+[Unit]
+Description=Messenger backend (Fastify + WS)
+After=network.target
+
+[Service]
+Type=simple
+User=messenger
+WorkingDirectory=/srv/messenger/server
+EnvironmentFile=/srv/messenger/server/.env
+ExecStart=/usr/bin/node /srv/messenger/server/dist/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
